@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+    
+    <input class="num1" id="num1" placeholder="Первое число" type="text"> <br>
+    <input class="num2" id="num2" placeholder="Второе число" type="text"> <br>
+    <button class="plus" id="plus" onclick="addNumbers()" >Сложить</button>
+    <div class="otvet" id="otvet">Результат: </div>
+    <div class="error" id="error"></div>
+
+    <script>
+
+const num1Input = document.getElementById('num1');
+const num2Input = document.getElementById('num2'); 
+const plusButton = document.getElementById('plus');
+const otvetSpan = document.getElementById('otvet');  
+
+plusButton.addEventListener('click', (e) => {
+    e.preventDefault();
+
+    const number1 = Number(num1Input.value);
+    const number2 = Number(num2Input.value);
+
+    let resultMessage = ''; 
+
+    if (isNaN(number1) && isNaN(number2)) {
+        resultMessage = 'Ошибка: Введены нечисловые значения в обоих полях.';
+    } else if (isNaN(number1)) {
+        resultMessage = 'Ошибка: Введено нечисловое значение в первом поле.';
+    } else if (isNaN(number2)) {
+        resultMessage = 'Ошибка: Введено нечисловое значение во втором поле.';
+    } else {
+        const sum = number1 + number2;
+        resultMessage = `Результат: ${sum}`;
+    }
+
+    otvetSpan.innerText = resultMessage;
+});
+</script>
+
+</body>
+</html>
